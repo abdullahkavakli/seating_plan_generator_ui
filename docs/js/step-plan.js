@@ -3,7 +3,7 @@
 // another (works on touch screens and across rooms), drag and drop (mouse),
 // and the seat editor (double-click or the selection bar).
 
-import { getState, set, update, setCellField, activeCellOrder, effectiveCaps, CELL_KEYS } from './store.js';
+import { getState, set, update, setCellField, reorderCellFields, effectiveCaps, CELL_KEYS } from './store.js';
 import { assign } from './algorithm.js';
 import { t, esc } from './i18n.js';
 import { renderGrid, renderRoomTabs } from './grid.js';
@@ -28,11 +28,63 @@ export function initPlan(cls) {
     }
   });
 
-  document.querySelectorAll('.toggle-chip[data-field]').forEach((chip) => {
+  const chipGroup = document.querySelector('.chip-group');
+  chipGroup.querySelectorAll('.toggle-chip[data-field]').forEach((chip) => {
     chip.addEventListener('click', () => {
       const key = chip.dataset.field;
       update((s) => setCellField(s, key, !s.cellFields[key]));
     });
+  });
+
+  // Vertical drag-and-drop reordering for seat card fields.
+  let dragField = null;
+  let dropAfter = false;
+  const clearFieldDrag = () => {
+    chipGroup.querySelectorAll('.toggle-chip').forEach((n) => {
+      n.classList.remove('is-dragging', 'drag-over-top', 'drag-over-bottom');
+    });
+  };
+  chipGroup.addEventListener('dragstart', (e) => {
+    const chip = e.target.closest('.toggle-chip[data-field]');
+    if (!chip) return;
+    dragField = chip.dataset.field;
+    chip.classList.add('is-dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', dragField);
+  });
+  chipGroup.addEventListener('dragover', (e) => {
+    if (!dragField) return;
+    const target = e.target.closest('.toggle-chip[data-field]');
+    if (!target || target.dataset.field === dragField) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    const r = target.getBoundingClientRect();
+    dropAfter = e.clientY > r.top + r.height / 2;
+    chipGroup.querySelectorAll('.toggle-chip').forEach((n) => {
+      n.classList.remove('drag-over-top', 'drag-over-bottom');
+    });
+    target.classList.add(dropAfter ? 'drag-over-bottom' : 'drag-over-top');
+  });
+  chipGroup.addEventListener('dragleave', (e) => {
+    const target = e.target.closest('.toggle-chip[data-field]');
+    if (target && !target.contains(e.relatedTarget)) {
+      target.classList.remove('drag-over-top', 'drag-over-bottom');
+    }
+  });
+  chipGroup.addEventListener('drop', (e) => {
+    if (!dragField) return;
+    const target = e.target.closest('.toggle-chip[data-field]');
+    const from = dragField;
+    const after = dropAfter;
+    dragField = null;
+    clearFieldDrag();
+    if (!target || target.dataset.field === from) return;
+    e.preventDefault();
+    update((s) => reorderCellFields(s, from, target.dataset.field, after));
+  });
+  chipGroup.addEventListener('dragend', () => {
+    dragField = null;
+    clearFieldDrag();
   });
 
   const seed = document.getElementById('seed');
@@ -218,12 +270,16 @@ export function renderPlan(s) {
   renderRoomTabs(s);
   renderGrid(s, classrooms);
 
-  const order = activeCellOrder(s);
-  for (const key of CELL_KEYS) {
-    const chip = document.querySelector(`.toggle-chip[data-field="${key}"]`);
+  const group = document.querySelector('.chip-group');
+  const fullOrder = [...s.cellOrder, ...CELL_KEYS.filter((k) => !s.cellOrder.includes(k))];
+  const currentOrder = Array.from(group.querySelectorAll('.toggle-chip[data-field]')).map((n) => n.dataset.field);
+  const orderChanged = currentOrder.length !== fullOrder.length
+    || fullOrder.some((k, i) => currentOrder[i] !== k);
+  for (const key of fullOrder) {
+    const chip = group.querySelector(`.toggle-chip[data-field="${key}"]`);
+    if (!chip) continue;
     chip.setAttribute('aria-pressed', String(!!s.cellFields[key]));
-    const pos = order.indexOf(key);
-    chip.querySelector('.fo').textContent = pos === -1 ? '' : String(pos + 1);
+    if (orderChanged) group.appendChild(chip);
   }
 
   const seed = document.getElementById('seed');

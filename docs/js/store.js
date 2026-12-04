@@ -51,14 +51,20 @@ export function activeCellOrder(s = state) {
   return s.cellOrder.filter((k) => s.cellFields[k]);
 }
 
-// Enable/disable one field. Enabling appends it to the order so the lines
-// come out in tick order, like listing cell_params in the CLI input file.
+// Enable/disable one field without altering the drag-defined line order.
 export function setCellField(s, key, enabled) {
   s.cellFields[key] = enabled;
-  if (enabled) {
-    s.cellOrder = s.cellOrder.filter((k) => k !== key);
-    s.cellOrder.push(key);
-  }
+}
+
+// Reorder one field relative to another inside the seat cell line order.
+export function reorderCellFields(s, fromKey, toKey, placeAfter = false) {
+  if (!fromKey || !toKey || fromKey === toKey) return;
+  const full = [...s.cellOrder, ...CELL_KEYS.filter((k) => !s.cellOrder.includes(k))];
+  const next = full.filter((k) => k !== fromKey);
+  const idx = next.indexOf(toKey);
+  if (idx === -1) return;
+  next.splice(placeAfter ? idx + 1 : idx, 0, fromKey);
+  s.cellOrder = next;
 }
 
 // Capacities that actually apply: the per-room overrides only count while the

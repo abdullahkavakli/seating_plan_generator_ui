@@ -62,7 +62,8 @@ export const STRINGS = {
     // Step 3
     planTitle: 'Yerleşim planı',
     cellFields: 'Koltukta gösterilecekler',
-    cellFieldsHint: 'İşaretleme sırası, koltuk kutusundaki satır sırasıdır',
+    cellFieldsHint: 'Sürükleyerek koltuk kutusundaki satır sırasını değiştirin',
+    dragToReorder: 'Sıralamak için sürükleyin',
     fieldId: 'Öğrenci No',
     fieldName: 'Ad Soyad',
     fieldSeat: 'Sıra No',
@@ -205,7 +206,8 @@ export const STRINGS = {
 
     planTitle: 'Seating plan',
     cellFields: 'Shown inside each seat',
-    cellFieldsHint: 'Tick order is the line order inside each seat',
+    cellFieldsHint: 'Drag to change the line order inside each seat',
+    dragToReorder: 'Drag to reorder',
     fieldId: 'Student ID',
     fieldName: 'Full name',
     fieldSeat: 'Seat no',

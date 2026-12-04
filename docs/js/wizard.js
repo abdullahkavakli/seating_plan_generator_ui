@@ -88,7 +88,7 @@ function next() {
 function statusFor(s) {
   switch (s.step) {
     case 1:
-      return { text: t('parsedCount', { n: s.students.length }), tone: 'ok' };
+      return { text: '', tone: '' };
     case 2: {
       const cap = totalCapacity(s.selectedRooms, rooms, effectiveCaps(s));
       return { text: t('capSummary', { n: s.students.length, cap }), tone: 'ok' };
