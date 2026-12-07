@@ -27,6 +27,7 @@ function payload(state) {
     planEdited: state.planEdited,
     usedSeed: state.usedSeed,
     activeRoom: state.activeRoom,
+    placementMode: state.placementMode,
     step: state.step,
   };
 }
@@ -163,6 +164,9 @@ export function loadSession(rooms) {
     // Older sessions have no flag: assume hand edits so nothing is dropped silently.
     planEdited: plan ? data.planEdited !== false : false,
     activeRoom,
+    placementMode: (data.placementMode === 'vertical' || data.placementMode === 'vertical-spaced')
+      ? 'vertical'
+      : 'standard',
     // The caller clamps this to the furthest step the restored data allows.
     step: Number.isInteger(data.step) ? data.step : 1,
   };

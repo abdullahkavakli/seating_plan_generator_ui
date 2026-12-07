@@ -35,6 +35,78 @@ export function initRooms(classrooms) {
   list.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.matches('input[data-cap-room]')) e.target.blur();
   });
+
+  // Vertical drag-and-drop reordering for fill-order room cards.
+  let dragRoom = null;
+  let dropAfter = false;
+  let suspendedRow = null;
+  const restoreDraggable = () => {
+    if (suspendedRow) {
+      suspendedRow.draggable = true;
+      suspendedRow = null;
+    }
+  };
+  const clearRoomDrag = () => {
+    list.querySelectorAll('.sel-room').forEach((n) => {
+      n.classList.remove('is-dragging', 'drag-over-top', 'drag-over-bottom');
+    });
+  };
+  list.addEventListener('pointerdown', (e) => {
+    if (!e.target.closest('input, button')) return;
+    const row = e.target.closest('.sel-room');
+    if (row) {
+      row.draggable = false;
+      suspendedRow = row;
+    }
+  });
+  window.addEventListener('pointerup', restoreDraggable);
+  window.addEventListener('pointercancel', restoreDraggable);
+  list.addEventListener('dragstart', (e) => {
+    if (e.target.closest('input, button')) {
+      e.preventDefault();
+      return;
+    }
+    const row = e.target.closest('.sel-room[data-room]');
+    if (!row) return;
+    dragRoom = row.dataset.room;
+    row.classList.add('is-dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', dragRoom);
+  });
+  list.addEventListener('dragover', (e) => {
+    if (!dragRoom) return;
+    const target = e.target.closest('.sel-room[data-room]');
+    if (!target || target.dataset.room === dragRoom) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    const r = target.getBoundingClientRect();
+    dropAfter = e.clientY > r.top + r.height / 2;
+    list.querySelectorAll('.sel-room').forEach((n) => {
+      n.classList.remove('drag-over-top', 'drag-over-bottom');
+    });
+    target.classList.add(dropAfter ? 'drag-over-bottom' : 'drag-over-top');
+  });
+  list.addEventListener('dragleave', (e) => {
+    const target = e.target.closest('.sel-room[data-room]');
+    if (target && !target.contains(e.relatedTarget)) {
+      target.classList.remove('drag-over-top', 'drag-over-bottom');
+    }
+  });
+  list.addEventListener('drop', (e) => {
+    if (!dragRoom) return;
+    const target = e.target.closest('.sel-room[data-room]');
+    const from = dragRoom;
+    const after = dropAfter;
+    dragRoom = null;
+    clearRoomDrag();
+    if (!target || target.dataset.room === from) return;
+    e.preventDefault();
+    reorderRoom(from, target.dataset.room, after);
+  });
+  list.addEventListener('dragend', () => {
+    dragRoom = null;
+    clearRoomDrag();
+  });
 }
 
 export function capacityOf(s, id) {
@@ -86,12 +158,26 @@ function move(id, delta) {
   });
 }
 
+function reorderRoom(fromId, toId, placeAfter) {
+  if (!fromId || !toId || fromId === toId) return;
+  const cur = getState().selectedRooms;
+  const next = cur.filter((id) => id !== fromId);
+  const idx = next.indexOf(toId);
+  if (idx === -1) return;
+  next.splice(placeAfter ? idx + 1 : idx, 0, fromId);
+  if (next.every((id, i) => id === cur[i])) return;
+  return mutate((s) => {
+    s.selectedRooms = next;
+  });
+}
+
 function setCapacity(id, raw) {
+  const s0 = getState();
   const max = rooms[id].capacity;
   const value = Math.max(1, Math.min(max, Math.round(Number(raw)) || max));
-  if (value === capacityOf(getState(), id)) {
+  if (value === capacityOf(s0, id)) {
     listKey = null;
-    renderRooms(getState());
+    renderRooms(s0);
     return;
   }
   mutate((s) => {
@@ -134,6 +220,8 @@ export function renderRooms(s) {
       s.selectedRooms.forEach((id, i) => {
         const max = rooms[id].capacity;
         const li = el('li', 'sel-room');
+        li.draggable = true;
+        li.dataset.room = id;
         li.appendChild(el('span', 'sel-order', String(i + 1)));
         li.appendChild(el('span', 'sel-name', id));
 
@@ -162,8 +250,10 @@ export function renderRooms(s) {
   }
 
   const hasRooms = s.selectedRooms.length > 0;
-  document.getElementById('selected-empty').hidden = hasRooms;
-  document.getElementById('cap-edit-hint').hidden = !hasRooms;
+  const selectedEmpty = document.getElementById('selected-empty');
+  if (selectedEmpty) selectedEmpty.hidden = hasRooms;
+  const capEditHint = document.getElementById('cap-edit-hint');
+  if (capEditHint) capEditHint.hidden = !hasRooms;
 
   const n = s.students.length;
   const total = totalCapacity(s.selectedRooms, rooms, effectiveCaps(s));

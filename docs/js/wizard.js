@@ -88,7 +88,7 @@ function next() {
 function statusFor(s) {
   switch (s.step) {
     case 1:
-      return { text: t('parsedCount', { n: s.students.length }), tone: 'ok' };
+      return { text: '', tone: '' };
     case 2: {
       const cap = totalCapacity(s.selectedRooms, rooms, effectiveCaps(s));
       return { text: t('capSummary', { n: s.students.length, cap }), tone: 'ok' };
@@ -128,8 +128,10 @@ export function renderChrome(s) {
 
   const back = document.getElementById('nav-back');
   const nextBtn = document.getElementById('nav-next');
+  const previewBtn = document.getElementById('preview-pdf');
   back.classList.toggle('invisible', s.step === 1);
   nextBtn.classList.toggle('invisible', s.step === LAST_STEP);
+  if (previewBtn) previewBtn.hidden = s.step !== 3;
   document.getElementById('nav-next-label').textContent =
     s.step === 2 && !s.plan ? t('nextGenerate')
       : s.step === 3 ? t('nextExport')

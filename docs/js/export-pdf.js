@@ -237,6 +237,16 @@ export function buildRoomPdf(state, classrooms, roomId) {
   return new Uint8Array(doc.output('arraybuffer'));
 }
 
+// Single-page PDF preview for the currently active room (Step 3), showing the
+// exact enabled fields in their current order.
+export function buildRoomPreviewPdf(state, classrooms, roomId) {
+  const room = classrooms.rooms[roomId];
+  const snaps = roomSnapshot(state, roomId);
+  const doc = newDoc(room.sheet.page);
+  drawSheetPages(doc, room.sheet, roomValues(state, roomId, snaps, 'full'));
+  return new Uint8Array(doc.output('arraybuffer'));
+}
+
 /* ---------------- single-sheet room list ---------------- */
 
 function columnLetter(n) {

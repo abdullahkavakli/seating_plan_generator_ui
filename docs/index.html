@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f2f4ee">
+  <meta name="theme-color" content="#334155">
   <title>Sınav Yerleşim Planı</title>
   <meta name="description" content="Derslik oturma planı oluşturucu — tarayıcıda çalışır, veri sunucuya gönderilmez.">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/print.css" media="print">
 </head>
@@ -32,6 +35,9 @@
       <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
       <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
     </defs>
   </svg>
 
@@ -41,16 +47,16 @@
       <!-- ============ Top strip: mascot, steps, language ============ -->
       <header class="win-top">
         <div class="brand">
-          <img src="assets/bee.webp" alt="" class="brand-bee" width="40" height="40">
+          <img src="assets/bee.webp" alt="" class="brand-bee" width="24" height="24">
           <span class="brand-name" data-i18n="appTitle">Sınav Yerleşim Planı</span>
         </div>
 
         <nav class="stepper" data-i18n-aria="stepsLabel" aria-label="Adımlar">
           <ol id="stepper">
-            <li data-step-item="1"><button type="button" class="step-btn" data-go="1"><span class="step-num"><span class="n">1</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepExam">Sınav ve öğrenciler</span></button></li>
-            <li data-step-item="2"><button type="button" class="step-btn" data-go="2"><span class="step-num"><span class="n">2</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepRooms">Derslikler</span></button></li>
-            <li data-step-item="3"><button type="button" class="step-btn" data-go="3"><span class="step-num"><span class="n">3</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepPlan">Yerleşim</span></button></li>
-            <li data-step-item="4"><button type="button" class="step-btn" data-go="4"><span class="step-num"><span class="n">4</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepExport">İndir ve kaydet</span></button></li>
+            <li data-step-item="1"><button type="button" class="step-btn" data-go="1"><span class="step-num"><span class="n">01</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepExam">Sınav ve öğrenciler</span></button></li>
+            <li data-step-item="2"><button type="button" class="step-btn" data-go="2"><span class="step-num"><span class="n">02</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepRooms">Derslikler</span></button></li>
+            <li data-step-item="3"><button type="button" class="step-btn" data-go="3"><span class="step-num"><span class="n">03</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepPlan">Yerleşim</span></button></li>
+            <li data-step-item="4"><button type="button" class="step-btn" data-go="4"><span class="step-num"><span class="n">04</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepExport">İndir ve kaydet</span></button></li>
           </ol>
         </nav>
         <p class="stepper-compact" id="stepper-compact"></p>
@@ -74,7 +80,6 @@
           <div class="step-head">
             <div>
               <h2 tabindex="-1" data-i18n="s1Title">Sınav ve öğrenciler</h2>
-              <p class="step-sub" data-i18n="s1Sub"></p>
             </div>
             <button type="button" class="btn-soft" id="tpl-open">
               <svg class="ic"><use href="#i-file"/></svg><span data-i18n="tplLoadOpen">Şablon yükle</span>
@@ -122,7 +127,7 @@
               </div>
               <div class="student-list" id="student-list"></div>
               <div class="empty-state" id="student-empty">
-                <img src="assets/bee.webp" alt="" width="84" height="84">
+                <span class="empty-icon" aria-hidden="true"><svg class="ic"><use href="#i-users"/></svg></span>
                 <p id="student-empty-text"></p>
               </div>
             </div>
@@ -161,33 +166,65 @@
         <!-- ============ Step 3: seating plan ============ -->
         <section class="step step-plan" data-step="3" hidden>
           <h2 class="sr-only" tabindex="-1" data-i18n="planTitle">Yerleşim planı</h2>
-          <div class="plan-toolbar">
-            <div id="room-tabs" class="room-tabs" role="tablist"></div>
-            <div class="plan-controls">
-              <div class="chip-group" role="group" data-i18n-aria="cellFields" data-i18n-title="cellFieldsHint">
-                <button type="button" class="toggle-chip" data-field="id" aria-pressed="true"><span data-i18n="fieldId">Öğrenci No</span><b class="fo" data-fo="id"></b></button>
-                <button type="button" class="toggle-chip" data-field="name" aria-pressed="true"><span data-i18n="fieldName">Ad Soyad</span><b class="fo" data-fo="name"></b></button>
-                <button type="button" class="toggle-chip" data-field="seat" aria-pressed="false"><span data-i18n="fieldSeat">Sıra No</span><b class="fo" data-fo="seat"></b></button>
+          <div class="s3-layout">
+            <div class="s3-main">
+              <div class="plan-toolbar">
+                <div class="room-tabs-wrap">
+                  <div id="room-tabs" class="room-tabs" role="tablist"></div>
+                </div>
               </div>
-              <label class="seed-pill" data-i18n-title="seedHint">
-                <span data-i18n="seedShort">Tohum</span>
-                <input id="seed" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
-              </label>
-              <button type="button" id="regenerate" class="btn-soft">
-                <svg class="ic"><use href="#i-shuffle"/></svg><span class="regen-label" data-i18n="regenerate">Yeniden karıştır</span>
-              </button>
+              <div id="grid-wrap" class="grid-wrap"></div>
             </div>
-          </div>
 
-          <div id="grid-wrap" class="grid-wrap"></div>
+            <aside class="s3-side">
+              <div class="plan-controls">
+                <div class="s3-group">
+                  <span class="s3-label" data-i18n="cellFields">Koltukta gösterilecekler</span>
+                  <div class="chip-group" role="group" data-i18n-aria="cellFields" data-i18n-title="cellFieldsHint">
+                    <button type="button" class="toggle-chip" data-field="id" aria-pressed="true" draggable="true"><svg class="ic grip-ic" aria-hidden="true"><use href="#i-grip"/></svg><span data-i18n="fieldId">Öğrenci No</span></button>
+                    <button type="button" class="toggle-chip" data-field="name" aria-pressed="true" draggable="true"><svg class="ic grip-ic" aria-hidden="true"><use href="#i-grip"/></svg><span data-i18n="fieldName">Ad Soyad</span></button>
+                    <button type="button" class="toggle-chip" data-field="seat" aria-pressed="false" draggable="true"><svg class="ic grip-ic" aria-hidden="true"><use href="#i-grip"/></svg><span data-i18n="fieldSeat">Sıra No</span></button>
+                  </div>
+                  <p class="s3-drag-hint" data-i18n="dragToReorder">Sıralamak için sürükleyin</p>
+                </div>
 
-          <div class="sel-bar" id="sel-bar" data-keeps-pop>
-            <p id="sel-text" class="sel-text"></p>
-            <div class="sel-actions" id="sel-actions" hidden>
-              <button type="button" class="btn-soft small" id="sel-edit"><svg class="ic"><use href="#i-edit"/></svg><span id="sel-edit-label"></span></button>
-              <button type="button" class="btn-soft small danger" id="sel-clear"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="editRemove"></span></button>
-              <button type="button" class="icon-btn" id="sel-cancel" data-i18n-aria="editCancel"><svg class="ic"><use href="#i-x"/></svg></button>
-            </div>
+                <div class="s3-group s3-mode">
+                  <span class="s3-label" data-i18n="layoutModeLabel">Yerleşim düzeni</span>
+                  <div class="segmented mode-switch" role="group" data-i18n-aria="layoutModeLabel">
+                    <button type="button" class="seg active" data-layout-mode="standard" aria-pressed="true" data-i18n="layoutStandard">Standart</button>
+                    <button type="button" class="seg" data-layout-mode="vertical" aria-pressed="false" data-i18n="layoutVertical">Dikey</button>
+                  </div>
+                </div>
+
+                <div class="s3-group s3-select-mode">
+                  <label class="check-row s3-multi-check">
+                    <input type="checkbox" id="multi-select-toggle">
+                    <span data-i18n="multiSelect">Çoklu seçim</span>
+                  </label>
+                  <p class="s3-multi-hint" data-i18n="tabDragHint">Seçili koltukları üstteki sınıf sekmelerine sürükleyerek taşıyabilirsiniz</p>
+                </div>
+
+                <div class="s3-group s3-actions">
+                  <button type="button" id="regenerate" class="btn-soft">
+                    <svg class="ic"><use href="#i-shuffle"/></svg><span class="regen-label" data-i18n="regenerate">Yeniden karıştır</span>
+                  </button>
+                  <label class="seed-pill" data-i18n-title="seedHint">
+                    <span data-i18n="seedShort">Tohum</span>
+                    <input id="seed" type="text" inputmode="numeric" autocomplete="off" spellcheck="false">
+                  </label>
+                </div>
+              </div>
+
+              <div class="sel-bar" id="sel-bar" data-keeps-pop>
+                <p id="sel-text" class="sel-text"></p>
+                <div class="sel-actions" id="sel-actions" hidden>
+                  <button type="button" class="btn-soft small" id="sel-edit"><svg class="ic"><use href="#i-edit"/></svg><span id="sel-edit-label"></span></button>
+                  <button type="button" class="btn-soft small" id="sel-column"><span data-i18n="selectColumn">Sütunu seç</span></button>
+                  <button type="button" class="btn-soft small danger" id="sel-clear"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="editRemove"></span></button>
+                  <button type="button" class="icon-btn" id="sel-cancel" data-i18n-aria="editCancel"><svg class="ic"><use href="#i-x"/></svg></button>
+                </div>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -196,7 +233,6 @@
           <div class="s4-layout">
             <div class="s4-main">
               <div class="ready-card">
-                <img src="assets/bee.webp" alt="" class="ready-bee" width="88" height="88">
                 <div class="ready-text">
                   <h2 tabindex="-1" data-i18n="s4Title">Plan hazır</h2>
                   <p class="step-sub" id="ready-summary"></p>
@@ -284,7 +320,10 @@
       <footer class="win-bottom">
         <button type="button" id="nav-back" class="btn-ghost nav-back"><svg class="ic"><use href="#i-left"/></svg><span data-i18n="back">Geri</span></button>
         <p id="step-status" class="step-status" aria-live="polite"></p>
-        <button type="button" id="nav-next" class="btn-primary nav-next"><span id="nav-next-label"></span><svg class="ic"><use href="#i-right"/></svg></button>
+        <div class="nav-end">
+          <button type="button" id="preview-pdf" class="btn-soft nav-preview" hidden><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="previewPdf">PDF önizle</span></button>
+          <button type="button" id="nav-next" class="btn-primary nav-next"><span id="nav-next-label"></span><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
       </footer>
     </div>
   </div>
@@ -315,6 +354,20 @@
     <div class="dialog-actions">
       <button type="button" class="btn-ghost" id="confirm-cancel" data-i18n="editCancel">Vazgeç</button>
       <button type="button" class="btn-primary" id="confirm-ok"></button>
+    </div>
+  </dialog>
+
+  <!-- PDF preview -->
+  <dialog id="pdf-preview-dialog" class="dialog dialog-pdf">
+    <div class="pdf-dialog-head">
+      <h3 id="pdf-preview-title"></h3>
+      <div class="pdf-dialog-actions">
+        <a id="pdf-preview-open" class="btn-soft small" target="_blank" rel="noopener"><span data-i18n="openInNewTab">Yeni sekmede aç</span></a>
+        <button type="button" class="icon-btn" id="pdf-preview-close" data-close-dialog data-i18n-aria="close"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="pdf-dialog-body">
+      <iframe id="pdf-preview-frame" class="pdf-frame" title="PDF"></iframe>
     </div>
   </dialog>
 
