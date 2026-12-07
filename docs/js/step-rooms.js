@@ -172,11 +172,12 @@ function reorderRoom(fromId, toId, placeAfter) {
 }
 
 function setCapacity(id, raw) {
+  const s0 = getState();
   const max = rooms[id].capacity;
   const value = Math.max(1, Math.min(max, Math.round(Number(raw)) || max));
-  if (value === capacityOf(getState(), id)) {
+  if (value === capacityOf(s0, id)) {
     listKey = null;
-    renderRooms(getState());
+    renderRooms(s0);
     return;
   }
   mutate((s) => {
@@ -249,8 +250,10 @@ export function renderRooms(s) {
   }
 
   const hasRooms = s.selectedRooms.length > 0;
-  document.getElementById('selected-empty').hidden = hasRooms;
-  document.getElementById('cap-edit-hint').hidden = !hasRooms;
+  const selectedEmpty = document.getElementById('selected-empty');
+  if (selectedEmpty) selectedEmpty.hidden = hasRooms;
+  const capEditHint = document.getElementById('cap-edit-hint');
+  if (capEditHint) capEditHint.hidden = !hasRooms;
 
   const n = s.students.length;
   const total = totalCapacity(s.selectedRooms, rooms, effectiveCaps(s));

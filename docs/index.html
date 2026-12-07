@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#334155">
   <title>Sınav Yerleşim Planı</title>
   <meta name="description" content="Derslik oturma planı oluşturucu — tarayıcıda çalışır, veri sunucuya gönderilmez.">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -37,6 +37,7 @@
       <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
       <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
       <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
     </defs>
   </svg>
 
@@ -52,10 +53,10 @@
 
         <nav class="stepper" data-i18n-aria="stepsLabel" aria-label="Adımlar">
           <ol id="stepper">
-            <li data-step-item="1"><button type="button" class="step-btn" data-go="1"><span class="step-num"><span class="n">1</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepExam">Sınav ve öğrenciler</span></button></li>
-            <li data-step-item="2"><button type="button" class="step-btn" data-go="2"><span class="step-num"><span class="n">2</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepRooms">Derslikler</span></button></li>
-            <li data-step-item="3"><button type="button" class="step-btn" data-go="3"><span class="step-num"><span class="n">3</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepPlan">Yerleşim</span></button></li>
-            <li data-step-item="4"><button type="button" class="step-btn" data-go="4"><span class="step-num"><span class="n">4</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepExport">İndir ve kaydet</span></button></li>
+            <li data-step-item="1"><button type="button" class="step-btn" data-go="1"><span class="step-num"><span class="n">01</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepExam">Sınav ve öğrenciler</span></button></li>
+            <li data-step-item="2"><button type="button" class="step-btn" data-go="2"><span class="step-num"><span class="n">02</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepRooms">Derslikler</span></button></li>
+            <li data-step-item="3"><button type="button" class="step-btn" data-go="3"><span class="step-num"><span class="n">03</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepPlan">Yerleşim</span></button></li>
+            <li data-step-item="4"><button type="button" class="step-btn" data-go="4"><span class="step-num"><span class="n">04</span><svg class="ic"><use href="#i-check"/></svg></span><span class="step-label" data-i18n="stepExport">İndir ve kaydet</span></button></li>
           </ol>
         </nav>
         <p class="stepper-compact" id="stepper-compact"></p>
@@ -79,7 +80,6 @@
           <div class="step-head">
             <div>
               <h2 tabindex="-1" data-i18n="s1Title">Sınav ve öğrenciler</h2>
-              <p class="step-sub" data-i18n="s1Sub"></p>
             </div>
             <button type="button" class="btn-soft" id="tpl-open">
               <svg class="ic"><use href="#i-file"/></svg><span data-i18n="tplLoadOpen">Şablon yükle</span>
@@ -188,6 +188,22 @@
                   <p class="s3-drag-hint" data-i18n="dragToReorder">Sıralamak için sürükleyin</p>
                 </div>
 
+                <div class="s3-group s3-mode">
+                  <span class="s3-label" data-i18n="layoutModeLabel">Yerleşim düzeni</span>
+                  <div class="segmented mode-switch" role="group" data-i18n-aria="layoutModeLabel">
+                    <button type="button" class="seg active" data-layout-mode="standard" aria-pressed="true" data-i18n="layoutStandard">Standart</button>
+                    <button type="button" class="seg" data-layout-mode="vertical" aria-pressed="false" data-i18n="layoutVertical">Dikey</button>
+                  </div>
+                </div>
+
+                <div class="s3-group s3-select-mode">
+                  <label class="check-row s3-multi-check">
+                    <input type="checkbox" id="multi-select-toggle">
+                    <span data-i18n="multiSelect">Çoklu seçim</span>
+                  </label>
+                  <p class="s3-multi-hint" data-i18n="tabDragHint">Seçili koltukları üstteki sınıf sekmelerine sürükleyerek taşıyabilirsiniz</p>
+                </div>
+
                 <div class="s3-group s3-actions">
                   <button type="button" id="regenerate" class="btn-soft">
                     <svg class="ic"><use href="#i-shuffle"/></svg><span class="regen-label" data-i18n="regenerate">Yeniden karıştır</span>
@@ -203,6 +219,7 @@
                 <p id="sel-text" class="sel-text"></p>
                 <div class="sel-actions" id="sel-actions" hidden>
                   <button type="button" class="btn-soft small" id="sel-edit"><svg class="ic"><use href="#i-edit"/></svg><span id="sel-edit-label"></span></button>
+                  <button type="button" class="btn-soft small" id="sel-column"><span data-i18n="selectColumn">Sütunu seç</span></button>
                   <button type="button" class="btn-soft small danger" id="sel-clear"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="editRemove"></span></button>
                   <button type="button" class="icon-btn" id="sel-cancel" data-i18n-aria="editCancel"><svg class="ic"><use href="#i-x"/></svg></button>
                 </div>
@@ -303,7 +320,10 @@
       <footer class="win-bottom">
         <button type="button" id="nav-back" class="btn-ghost nav-back"><svg class="ic"><use href="#i-left"/></svg><span data-i18n="back">Geri</span></button>
         <p id="step-status" class="step-status" aria-live="polite"></p>
-        <button type="button" id="nav-next" class="btn-primary nav-next"><span id="nav-next-label"></span><svg class="ic"><use href="#i-right"/></svg></button>
+        <div class="nav-end">
+          <button type="button" id="preview-pdf" class="btn-soft nav-preview" hidden><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="previewPdf">PDF önizle</span></button>
+          <button type="button" id="nav-next" class="btn-primary nav-next"><span id="nav-next-label"></span><svg class="ic"><use href="#i-right"/></svg></button>
+        </div>
       </footer>
     </div>
   </div>
@@ -334,6 +354,20 @@
     <div class="dialog-actions">
       <button type="button" class="btn-ghost" id="confirm-cancel" data-i18n="editCancel">Vazgeç</button>
       <button type="button" class="btn-primary" id="confirm-ok"></button>
+    </div>
+  </dialog>
+
+  <!-- PDF preview -->
+  <dialog id="pdf-preview-dialog" class="dialog dialog-pdf">
+    <div class="pdf-dialog-head">
+      <h3 id="pdf-preview-title"></h3>
+      <div class="pdf-dialog-actions">
+        <a id="pdf-preview-open" class="btn-soft small" target="_blank" rel="noopener"><span data-i18n="openInNewTab">Yeni sekmede aç</span></a>
+        <button type="button" class="icon-btn" id="pdf-preview-close" data-close-dialog data-i18n-aria="close"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="pdf-dialog-body">
+      <iframe id="pdf-preview-frame" class="pdf-frame" title="PDF"></iframe>
     </div>
   </dialog>
 

@@ -143,7 +143,7 @@ b, strong { font-weight: 700; }
   overflow: hidden;
 }
 
-/* ---------- Fixed top header ---------- */
+/* ---------- Fixed top header (Soft Slate #334155) ---------- */
 .win-top {
   position: relative;
   flex: none;
@@ -153,7 +153,7 @@ b, strong { font-weight: 700; }
   align-items: center;
   gap: 20px;
   padding: 0 24px;
-  background: var(--bg);
+  background: #334155;
 }
 
 .brand {
@@ -171,8 +171,8 @@ b, strong { font-weight: 700; }
 .brand-name {
   font-weight: 700;
   font-size: 0.95rem;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  letter-spacing: -0.015em;
+  color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -182,120 +182,132 @@ b, strong { font-weight: 700; }
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 8px;
+  height: 20px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .lang-pill {
-  border: 1px solid var(--border-control);
-  background: var(--bg);
-  color: var(--ink-2);
-  border-radius: var(--r-sm);
-  padding: 5px 10px;
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  border-radius: var(--r-xs);
+  padding: 4px 6px;
   font: inherit;
   font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  transition: background 0.12s, color 0.12s;
 }
 .lang-pill:hover {
-  background: var(--surface-warm);
-  border-color: var(--border-control-hover);
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+.lang-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
 }
 
-/* Minimal borderless Stepper */
+/* Clean typographic Stepper on slate header (no boxes, no connecting lines) */
+.stepper {
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+}
 .stepper ol {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: stretch;
+  gap: 24px;
 }
 .stepper li {
   display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.stepper li + li::before {
-  content: "";
-  width: 14px;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.1);
-  transition: background 0.15s;
-}
-.stepper li.reached + li.reached::before {
-  background: var(--navy-border);
+  align-items: stretch;
 }
 
 .step-btn {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 7px;
   border: 0;
   background: transparent;
-  border-radius: var(--r-sm);
-  padding: 5px 6px;
+  border-radius: 0;
+  padding: 0 2px;
   font: inherit;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 400;
-  color: var(--muted);
+  color: #cbd5e1;
   cursor: pointer;
-  transition: color 0.12s, background 0.12s;
+  transition: color 0.12s;
 }
 .step-btn:disabled {
   cursor: default;
-  color: #a1a1aa;
+  color: rgba(203, 213, 225, 0.65);
 }
 .step-btn:not(:disabled):hover {
-  color: var(--ink);
-  background: var(--surface-warm);
+  color: #ffffff;
+}
+.step-btn:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  border-radius: var(--r-xs);
 }
 .step-num {
-  width: 20px;
-  height: 20px;
-  border-radius: var(--r-xs);
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   color: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  transition: background 0.15s, color 0.15s;
+  letter-spacing: 0.02em;
 }
 .step-num .ic {
   display: none;
   width: 14px;
   height: 14px;
-  stroke-width: 2.5;
+  stroke-width: 2.3;
 }
 .stepper li.done .step-btn {
-  color: var(--ink-2);
+  color: #cbd5e1;
   font-weight: 500;
 }
 .stepper li.done .step-num {
-  color: var(--navy);
+  color: #cbd5e1;
 }
 .stepper li.done .step-num .n { display: none; }
 .stepper li.done .step-num .ic { display: block; }
 .stepper li.current .step-btn {
-  color: var(--ink);
+  color: #ffffff;
   font-weight: 600;
 }
+.stepper li.current .step-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #ffffff;
+}
 .stepper li.current .step-num {
-  background: var(--navy-soft);
-  color: var(--navy);
-  font-weight: 700;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .stepper-compact {
   display: none;
   margin: 0;
   font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--ink);
+  font-weight: 600;
+  color: #ffffff;
 }
 .progress { display: none; }
 
@@ -711,6 +723,9 @@ select:focus-visible {
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* ===================== Step 1: exam & students (58 / 42 split-pane) ===================== */
+.step-students .step-head {
+  padding-bottom: 22px;
+}
 .s1-layout {
   flex: 1;
   min-height: 0;
@@ -756,25 +771,32 @@ select:focus-visible {
   background: var(--bg);
   border: 0;
   border-radius: 0;
-  padding: 0;
+  padding: 0 0 42px 28px;
   overflow: hidden;
 }
 .s1-preview .panel-head {
   flex: none;
   position: relative;
   z-index: 2;
-  padding: 0 0 12px 28px;
+  min-height: 0;
+  padding: 0 0 8px 0;
+  line-height: 1.5;
   background: var(--bg);
+}
+.s1-preview .panel-head .link-btn {
+  padding: 0 4px;
+  line-height: 1.45;
 }
 
 .count-pill {
-  min-width: 24px;
-  padding: 1px 8px;
+  min-width: 22px;
+  padding: 0 7px;
   border-radius: var(--r-sm);
   background: var(--navy-soft);
   color: var(--navy);
   font-size: 0.76rem;
   font-weight: 600;
+  line-height: 1.45;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -789,8 +811,11 @@ select:focus-visible {
   overflow-y: auto;
   overflow-x: hidden;
   margin: 0;
-  padding: 4px 0 20px 20px;
-  scroll-padding-top: 4px;
+  padding: 6px 8px;
+  scroll-padding-top: 6px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-sm);
+  background: var(--bg);
 }
 .st-row {
   display: grid;
@@ -825,12 +850,16 @@ select:focus-visible {
 
 .empty-state {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 32px 20px 48px;
+  padding: 32px 20px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-sm);
+  background: var(--bg);
   text-align: center;
   color: var(--ink-2);
   font-size: 0.88rem;
@@ -1149,8 +1178,24 @@ select:focus-visible {
 .room-tab.active .rt-count {
   color: var(--ink-2);
 }
+.room-tab.tab-drop-target {
+  background: var(--navy-soft);
+  color: var(--navy);
+  box-shadow: inset 0 0 0 1.5px var(--navy);
+}
+.room-tab.tab-drop-target .rt-count {
+  color: var(--navy);
+}
+.room-tab.tab-drop-invalid {
+  background: var(--red-50);
+  color: var(--red-600);
+  box-shadow: inset 0 0 0 1.5px var(--red-600);
+}
+.room-tab.tab-drop-invalid .rt-count {
+  color: var(--red-600);
+}
 
-/* Right control column (pure white, aligned with seating title / lectern) */
+/* Right control column (pure white, aligned with classroom title .g-title) */
 .s3-side {
   min-height: 0;
   margin: 0;
@@ -1158,7 +1203,7 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  padding: 80px 24px 24px 20px;
+  padding: 84px 24px 24px 20px;
   background: var(--bg);
   border: 0;
   border-radius: 0;
@@ -1271,6 +1316,35 @@ select:focus-visible {
 .s3-drag-hint {
   margin: 2px 0 0;
   padding: 0 10px;
+  font-size: 0.74rem;
+  color: #a1a1aa;
+}
+
+.s3-mode { gap: 8px; }
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: calc(100% - 20px);
+  margin: 0 10px;
+}
+.mode-switch .seg {
+  text-align: center;
+  padding: 5px 8px;
+}
+
+.s3-select-mode { gap: 4px; }
+.s3-multi-check {
+  padding: 2px 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.s3-multi-check:has(input:checked) {
+  color: var(--ink);
+  font-weight: 600;
+}
+.s3-multi-hint {
+  margin: 2px 0 0 36px;
   font-size: 0.74rem;
   color: #a1a1aa;
 }
@@ -1469,16 +1543,26 @@ select:focus-visible {
   background: var(--navy-soft);
 }
 .g-seat.selected,
-.g-seat.selected:hover {
+.g-seat.selected:hover,
+.g-seat.empty.selected,
+.g-seat.empty.selected:hover {
+  border-style: solid;
   border-color: var(--navy);
   background: var(--navy-soft);
   box-shadow: inset 0 0 0 1px var(--navy);
 }
 .g-seat.dragging { opacity: 0.4; }
-.g-seat.drop-target {
+.g-seat.drop-target,
+.g-seat.empty.drop-target {
+  border-style: solid;
   border-color: var(--navy);
   background: var(--navy-soft);
   box-shadow: inset 0 0 0 1px var(--navy);
+}
+.g-seat.drop-invalid {
+  border-color: var(--red-600);
+  background: var(--red-50);
+  box-shadow: inset 0 0 0 1px var(--red-600);
 }
 
 .sel-bar {
@@ -1746,18 +1830,28 @@ select:focus-visible {
 .step-status.warn { color: var(--amber-800); font-weight: 700; }
 .step-status.error { color: var(--red-600); font-weight: 700; }
 
-.nav-back {
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.nav-back,
+.nav-preview {
   border: 1px solid var(--border-control);
   background: var(--bg);
   color: var(--ink-2);
   padding: 8px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
 }
-.nav-back:hover {
+.nav-back:hover,
+.nav-preview:hover {
   background: var(--surface-warm);
   border-color: var(--border-control-hover);
   color: var(--ink);
 }
-.nav-back, .nav-next { flex: none; }
+.nav-back, .nav-next, .nav-preview { flex: none; }
 .nav-back.invisible, .nav-next.invisible { visibility: hidden; }
 .nav-next.nudge { animation: nudge 0.3s ease; }
 @keyframes nudge {
@@ -1819,6 +1913,56 @@ select:focus-visible {
   gap: 8px;
 }
 
+.dialog-pdf {
+  width: min(960px, calc(100vw - 40px));
+  max-width: none;
+  height: min(88vh, 860px);
+  padding: 0;
+  overflow: hidden;
+}
+.dialog-pdf[open] {
+  display: flex;
+  flex-direction: column;
+}
+.pdf-dialog-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--bg);
+}
+.pdf-dialog-head h3 {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.pdf-dialog-actions a.btn-soft { text-decoration: none; }
+.pdf-dialog-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--surface-warm);
+}
+.pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--surface-warm);
+}
+
 .toast {
   position: fixed;
   left: 50%;
@@ -1843,7 +1987,7 @@ select:focus-visible {
 
 @media (max-width: 920px) {
   .stepper li:not(.current) .step-label { display: none; }
-  .stepper li + li::before { width: 10px; }
+  .stepper ol { gap: 16px; }
 
   .win-body { overflow: auto; }
   .s3-layout {
@@ -1906,15 +2050,15 @@ select:focus-visible {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -1px;
+    bottom: 0;
     height: 2px;
-    background: var(--hairline);
+    background: rgba(255, 255, 255, 0.16);
   }
   .progress > span {
     display: block;
     height: 100%;
     width: 25%;
-    background: var(--navy);
+    background: #ffffff;
     transition: width 0.25s ease;
   }
 
@@ -1944,14 +2088,14 @@ select:focus-visible {
     max-height: 48vh;
   }
   .s1-preview .panel-head {
-    padding: 0 0 12px;
+    padding: 0 0 8px;
   }
   .student-list {
     margin: 0;
-    padding: 4px 0 16px;
+    padding: 6px 8px;
     max-height: 36vh;
   }
-  .empty-state { padding: 24px 16px 32px; }
+  .empty-state { padding: 24px 16px; }
 
   .s2-rooms { padding: 0; }
   .s2-selected {
@@ -2007,6 +2151,12 @@ select:focus-visible {
     border-radius: var(--r-md) var(--r-md) 0 0;
     padding-bottom: max(22px, env(safe-area-inset-bottom));
   }
+  .dialog-pdf {
+    height: 86dvh;
+    padding: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pdf-dialog-head { padding: 12px 12px 12px 16px; }
   .edit-pop {
     left: 0 !important;
     right: 0;
@@ -2022,8 +2172,10 @@ select:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .nav-back span { display: none; }
-  .nav-back { padding: 8px 10px; }
+  .nav-back span,
+  .nav-preview span { display: none; }
+  .nav-back,
+  .nav-preview { padding: 8px 10px; }
 }
 
 @media print {

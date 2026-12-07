@@ -15,6 +15,7 @@ const state = {
   selectedRooms: [],           // order matters: fill order
   customCapacities: {},        // roomId -> capacity (only when custom enabled)
   useCustomCapacities: false,
+  placementMode: 'standard',   // 'standard' | 'vertical'
   cellFields: { ...DEFAULT_CELL_FIELDS },
   cellOrder: [...DEFAULT_CELL_ORDER],
   students: [],                // [{id, name, rawName}]
