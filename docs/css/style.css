@@ -1,6 +1,6 @@
 /* =====================================================================
    Exam seating plan — calm, spacious desktop workspace.
-   Inter typography, neutral light gray (#F7F7F8) & pure white (#FFFFFF),
+   Segoe UI typography, neutral light gray (#F7F7F8) & pure white (#FFFFFF),
    anthracite primary CTAs (#18181B), restrained navy accent (#1E3A5F).
    ===================================================================== */
 
@@ -47,7 +47,7 @@
   --lift-pop: 0 8px 24px rgba(17, 24, 39, 0.08), 0 1px 3px rgba(17, 24, 39, 0.05);
   --focus-ring: 0 0 0 3px rgba(30, 58, 95, 0.16);
 
-  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", monospace;
 
   color-scheme: light;
@@ -143,7 +143,7 @@ b, strong { font-weight: 700; }
   overflow: hidden;
 }
 
-/* ---------- Fixed top header (Soft Slate #334155) ---------- */
+/* ---------- Fixed top header (Clean white #FFFFFF) ---------- */
 .win-top {
   position: relative;
   flex: none;
@@ -153,7 +153,9 @@ b, strong { font-weight: 700; }
   align-items: center;
   gap: 20px;
   padding: 0 24px;
-  background: #334155;
+  background: #ffffff;
+  border-bottom: none;
+  box-shadow: none;
 }
 
 .brand {
@@ -172,7 +174,7 @@ b, strong { font-weight: 700; }
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: -0.015em;
-  color: #ffffff;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -182,15 +184,12 @@ b, strong { font-weight: 700; }
   justify-self: end;
   display: flex;
   align-items: center;
-  height: 20px;
-  padding-left: 14px;
-  border-left: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .lang-pill {
   border: 0;
   background: transparent;
-  color: #cbd5e1;
+  color: var(--muted);
   border-radius: var(--r-xs);
   padding: 4px 6px;
   font: inherit;
@@ -201,15 +200,15 @@ b, strong { font-weight: 700; }
   transition: background 0.12s, color 0.12s;
 }
 .lang-pill:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  background: var(--surface-hover);
+  color: var(--ink);
 }
 .lang-pill:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  box-shadow: var(--focus-ring);
 }
 
-/* Clean typographic Stepper on slate header (no boxes, no connecting lines) */
+/* Clean typographic Stepper on white header (no boxes, no underlines, no connecting lines) */
 .stepper {
   height: 100%;
   display: flex;
@@ -240,20 +239,20 @@ b, strong { font-weight: 700; }
   font: inherit;
   font-size: 0.85rem;
   font-weight: 400;
-  color: #cbd5e1;
+  color: var(--muted);
   cursor: pointer;
   transition: color 0.12s;
 }
 .step-btn:disabled {
   cursor: default;
-  color: rgba(203, 213, 225, 0.65);
+  color: #a1a1aa;
 }
 .step-btn:not(:disabled):hover {
-  color: #ffffff;
+  color: var(--ink);
 }
 .step-btn:focus-visible {
   outline: none;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  box-shadow: var(--focus-ring);
   border-radius: var(--r-xs);
 }
 .step-num {
@@ -275,31 +274,22 @@ b, strong { font-weight: 700; }
   stroke-width: 2.3;
 }
 .stepper li.done .step-btn {
-  color: #cbd5e1;
+  color: var(--ink-2);
   font-weight: 500;
 }
 .stepper li.done .step-num {
-  color: #cbd5e1;
+  color: var(--navy);
 }
 .stepper li.done .step-num .n { display: none; }
 .stepper li.done .step-num .ic { display: block; }
 .stepper li.current .step-btn {
-  color: #ffffff;
-  font-weight: 600;
-}
-.stepper li.current .step-btn::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: #ffffff;
+  color: var(--ink);
+  font-weight: 700;
 }
 .stepper li.current .step-num {
   background: transparent;
-  color: #ffffff;
-  font-weight: 600;
+  color: var(--navy);
+  font-weight: 700;
 }
 
 .stepper-compact {
@@ -307,7 +297,7 @@ b, strong { font-weight: 700; }
   margin: 0;
   font-size: 0.86rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--ink);
 }
 .progress { display: none; }
 
@@ -2052,13 +2042,13 @@ select:focus-visible {
     right: 0;
     bottom: 0;
     height: 2px;
-    background: rgba(255, 255, 255, 0.16);
+    background: var(--hairline);
   }
   .progress > span {
     display: block;
     height: 100%;
     width: 25%;
-    background: #ffffff;
+    background: var(--navy);
     transition: width 0.25s ease;
   }
 

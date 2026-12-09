@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#334155">
+  <meta name="theme-color" content="#ffffff">
   <title>Sınav Yerleşim Planı</title>
   <meta name="description" content="Derslik oturma planı oluşturucu — tarayıcıda çalışır, veri sunucuya gönderilmez.">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/print.css" media="print">
 </head>
@@ -178,6 +175,14 @@
 
             <aside class="s3-side">
               <div class="plan-controls">
+                <div class="s3-group s3-mode">
+                  <span class="s3-label" data-i18n="layoutModeLabel">Yerleşim düzeni</span>
+                  <div class="segmented mode-switch" role="group" data-i18n-aria="layoutModeLabel">
+                    <button type="button" class="seg active" data-layout-mode="standard" aria-pressed="true" data-i18n="layoutStandard">Standart</button>
+                    <button type="button" class="seg" data-layout-mode="vertical" aria-pressed="false" data-i18n="layoutVertical">Dikey</button>
+                  </div>
+                </div>
+
                 <div class="s3-group">
                   <span class="s3-label" data-i18n="cellFields">Koltukta gösterilecekler</span>
                   <div class="chip-group" role="group" data-i18n-aria="cellFields" data-i18n-title="cellFieldsHint">
@@ -186,14 +191,6 @@
                     <button type="button" class="toggle-chip" data-field="seat" aria-pressed="false" draggable="true"><svg class="ic grip-ic" aria-hidden="true"><use href="#i-grip"/></svg><span data-i18n="fieldSeat">Sıra No</span></button>
                   </div>
                   <p class="s3-drag-hint" data-i18n="dragToReorder">Sıralamak için sürükleyin</p>
-                </div>
-
-                <div class="s3-group s3-mode">
-                  <span class="s3-label" data-i18n="layoutModeLabel">Yerleşim düzeni</span>
-                  <div class="segmented mode-switch" role="group" data-i18n-aria="layoutModeLabel">
-                    <button type="button" class="seg active" data-layout-mode="standard" aria-pressed="true" data-i18n="layoutStandard">Standart</button>
-                    <button type="button" class="seg" data-layout-mode="vertical" aria-pressed="false" data-i18n="layoutVertical">Dikey</button>
-                  </div>
                 </div>
 
                 <div class="s3-group s3-select-mode">
