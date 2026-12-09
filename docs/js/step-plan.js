@@ -189,11 +189,15 @@ export function initPlan(cls) {
   });
 
   if (wrap) {
+    wrap.addEventListener('mousedown', (e) => {
+      // Prevent browser range text-selection while Shift+clicking a vertical column.
+      if (e.shiftKey && e.target.closest('.g-seat')) e.preventDefault();
+    });
     wrap.addEventListener('click', (e) => {
       if (justDragged) return;
       const seatEl = e.target.closest('.g-seat');
       if (seatEl) {
-        onSeatTap(seatEl);
+        onSeatTap(seatEl, e);
       } else if (selectedSeats.length) {
         clearSelection();
       }
@@ -202,7 +206,7 @@ export function initPlan(cls) {
       const seatEl = e.target.closest('.g-seat');
       if (!seatEl || (e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault();
-      onSeatTap(seatEl);
+      onSeatTap(seatEl, e);
     });
     wrap.addEventListener('dblclick', (e) => {
       const seatEl = e.target.closest('.g-seat');
@@ -426,9 +430,12 @@ function resolveGroupTargets(srcRoom, srcSeats, anchorSeat, dstRoom, targetSeat)
   const exact = tryOffset(dCol, dBand);
   if (exact) return { valid: true, seats: exact };
 
-  // Full vertical column convenience: align top-to-bottom when dropped onto another column.
+  // Full vertical column(s) convenience: align top-to-bottom when dropped onto another column.
+  const srcSet = new Set(srcSeats);
   const allSameCol = srcSeats.every((n) => seatCoord(srcRoom, n)?.colIdx === anchor.colIdx);
-  if (allSameCol && dBand !== 0) {
+  const allFullCols = Array.from(new Set(srcSeats.map((n) => seatCoord(srcRoom, n)?.col).filter(Boolean)))
+    .every((col) => classrooms.rooms[srcRoom]?.seats.filter((s) => s.col === col).every((s) => srcSet.has(s.n)));
+  if ((allSameCol || allFullCols) && dBand !== 0) {
     const aligned = tryOffset(dCol, 0);
     if (aligned) return { valid: true, seats: aligned };
   }
@@ -456,10 +463,27 @@ function clearSelection() {
   applySelection();
 }
 
-function onSeatTap(seatEl) {
+function onSeatTap(seatEl, event = null) {
   if (seatEl.classList.contains('disabled')) return;
   closeEditor();
   const target = { room: seatEl.dataset.room, seat: Number(seatEl.dataset.seat) };
+
+  // Shift+Click: select or deselect the entire vertical column in one click.
+  if (event?.shiftKey) {
+    const colSeats = seatsInColumn(target.room, target.seat);
+    if (selectedRoom !== target.room) {
+      selectedRoom = target.room;
+      selectedSeats = colSeats;
+    } else if (colSeats.every((n) => selectedSeats.includes(n))) {
+      const colSet = new Set(colSeats);
+      selectedSeats = selectedSeats.filter((n) => !colSet.has(n));
+      if (!selectedSeats.length) selectedRoom = null;
+    } else {
+      selectedSeats = sortSeatList(target.room, [...selectedSeats, ...colSeats]);
+    }
+    applySelection();
+    return;
+  }
 
   // Active Multi-select mode: add/remove individual seats on normal click.
   if (multiMode) {
