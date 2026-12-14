@@ -15,6 +15,7 @@ import { askConfirm, showToast } from './ui.js';
 let classrooms = null;
 let selectedRoom = null;    // room of current selection (single or multi)
 let selectedSeats = [];     // seat numbers in selectedRoom, sorted by (colIdx, band)
+let selectionAnchor = null; // last clicked seat number for Shift+Click range selection
 let multiMode = false;      // true while "Multi-select" checkbox is ticked
 let justDragged = false;    // prevents trailing click right after dragend
 let lastSwap = null;        // the latest tap swap, so a double-click can take it back
@@ -190,7 +191,7 @@ export function initPlan(cls) {
 
   if (wrap) {
     wrap.addEventListener('mousedown', (e) => {
-      // Prevent browser range text-selection while Shift+clicking a vertical column.
+      // Prevent browser range text-selection while Shift+clicking a seat range.
       if (e.shiftKey && e.target.closest('.g-seat')) e.preventDefault();
     });
     wrap.addEventListener('click', (e) => {
@@ -242,6 +243,7 @@ export function initPlan(cls) {
       if (!single) return;
       selectedRoom = single.room;
       selectedSeats = seatsInColumn(single.room, single.seat);
+      selectionAnchor = single.seat;
       applySelection();
     });
   }
@@ -405,6 +407,28 @@ function seatsInColumn(roomId, seatNo) {
   );
 }
 
+// Returns all occupied seats in the rectangular range (minCol..maxCol, minBand..maxBand)
+// between seatA and seatB inclusive, skipping empty seats.
+function occupiedSeatsInRect(roomId, seatA, seatB) {
+  const ca = seatCoord(roomId, seatA);
+  const cb = seatCoord(roomId, seatB);
+  if (!ca || !cb) return [];
+  const cols = seatColsOf(roomId);
+  const minC = Math.min(ca.colIdx, cb.colIdx);
+  const maxC = Math.max(ca.colIdx, cb.colIdx);
+  const minB = Math.min(ca.band, cb.band);
+  const maxB = Math.max(ca.band, cb.band);
+  const s = getState();
+  const picked = classrooms.rooms[roomId].seats
+    .filter((seat) => {
+      const ci = cols.indexOf(seat.col);
+      if (ci < minC || ci > maxC || seat.band < minB || seat.band > maxB) return false;
+      return findEntry(s, roomId, seat.n)?.studentIdx != null;
+    })
+    .map((seat) => seat.n);
+  return sortSeatList(roomId, picked);
+}
+
 // Maps every seat in srcSeats onto dstRoom preserving relative (colIdx, band)
 // offsets (skipping corridors). For a full vertical column dropped onto another
 // column, gracefully aligns vertically (dBand = 0) if raw dBand would overflow.
@@ -451,6 +475,7 @@ function singleSelected() {
 function resetSelection() {
   selectedRoom = null;
   selectedSeats = [];
+  selectionAnchor = null;
 }
 
 function seatElement(sel) {
@@ -468,18 +493,22 @@ function onSeatTap(seatEl, event = null) {
   closeEditor();
   const target = { room: seatEl.dataset.room, seat: Number(seatEl.dataset.seat) };
 
-  // Shift+Click: select or deselect the entire vertical column in one click.
+  // Shift+Click: select all occupied seats in the rectangular range from anchor to target
+  // (works even when Multi-select checkbox is off; skips empty seats).
   if (event?.shiftKey) {
-    const colSeats = seatsInColumn(target.room, target.seat);
-    if (selectedRoom !== target.room) {
-      selectedRoom = target.room;
-      selectedSeats = colSeats;
-    } else if (colSeats.every((n) => selectedSeats.includes(n))) {
-      const colSet = new Set(colSeats);
-      selectedSeats = selectedSeats.filter((n) => !colSet.has(n));
-      if (!selectedSeats.length) selectedRoom = null;
+    if (selectedRoom === target.room && selectionAnchor != null) {
+      const range = occupiedSeatsInRect(target.room, selectionAnchor, target.seat);
+      selectedSeats = multiMode
+        ? sortSeatList(target.room, [...selectedSeats, ...range])
+        : range;
+      if (!selectedSeats.length) {
+        selectedRoom = null;
+        selectionAnchor = null;
+      }
     } else {
-      selectedSeats = sortSeatList(target.room, [...selectedSeats, ...colSeats]);
+      selectedRoom = target.room;
+      selectedSeats = [target.seat];
+      selectionAnchor = target.seat;
     }
     applySelection();
     return;
@@ -496,6 +525,7 @@ function onSeatTap(seatEl, event = null) {
     } else {
       selectedSeats = sortSeatList(target.room, [...selectedSeats, target.seat]);
     }
+    selectionAnchor = selectedSeats.length ? target.seat : null;
     applySelection();
     return;
   }
@@ -523,6 +553,7 @@ function onSeatTap(seatEl, event = null) {
   if (!single) {
     selectedRoom = target.room;
     selectedSeats = [target.seat];
+    selectionAnchor = target.seat;
     applySelection();
     return;
   }
@@ -536,6 +567,7 @@ function onSeatTap(seatEl, event = null) {
   if (a?.studentIdx == null && b?.studentIdx == null) {
     selectedRoom = target.room;
     selectedSeats = [target.seat];
+    selectionAnchor = target.seat;
     applySelection();
     return;
   }
