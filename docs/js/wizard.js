@@ -112,7 +112,7 @@ export function renderChrome(s) {
     const n = Number(li.dataset.stepItem);
     const btn = li.querySelector('button');
     li.classList.toggle('current', n === s.step);
-    li.classList.toggle('done', n !== s.step && n < reach);
+    li.classList.toggle('done', n < s.step);
     li.classList.toggle('reached', n <= reach);
     btn.disabled = n > reach;
     if (n === s.step) btn.setAttribute('aria-current', 'step');
