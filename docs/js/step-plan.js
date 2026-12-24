@@ -506,6 +506,8 @@ function onSeatTap(seatEl, event = null) {
         selectionAnchor = null;
       }
     } else {
+      // An empty seat can end a range, but cannot start one with Shift.
+      if (findEntry(getState(), target.room, target.seat)?.studentIdx == null) return;
       selectedRoom = target.room;
       selectedSeats = [target.seat];
       selectionAnchor = target.seat;
